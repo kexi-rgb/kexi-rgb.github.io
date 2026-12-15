@@ -1,0 +1,31 @@
+#theme{display:grid;place-items:center;width:42px;height:42px;flex:none}
+#theme svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#theme:hover{color:var(--warm,var(--rust))}
+#theme:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.bar nav{margin-left:auto;margin-right:4%}
+@media(max-width:850px){
+ .bar{position:relative}
+ .bar nav{margin:0}
+ .bar #theme{position:absolute;right:0;top:14px}
+}
+:root[data-night=true]{
+ color-scheme:dark;
+ --paper:#151e26;--ink:#f0eade;--warm:#ffab77;--line:#394956;--muted:#afbeca;
+ --panel:#21313e;--mark:#784627;
+}
+html[data-night=true],html[data-night=true] body{background:var(--paper)}
+[data-night=true] .library-page{--muted:#afbeca}
+[data-night=true] ::selection{background:var(--mark);color:#fff}
+[data-night=true] .poem g{fill:#ebe7dd}
+[data-night=true] .page :is(.heading a,footer,time,.row small),[data-night=true] .page input::placeholder{color:var(--muted)}
+[data-night=true] .page :is(.heading,.years,.search){border-color:#516471}
+[data-night=true] .page :is(a:hover,button:not(.review):hover,.entry-meta span,.work-status,.read-review,.row:hover small){color:var(--warm)}
+[data-night=true] .page :is(.series-panel,.work-note){background:var(--panel);color:var(--ink);box-shadow:0 12px 32px #050a1059}
+[data-night=true] .series-list button:is(:hover,:focus-visible){background:#314859}
+[data-night=true] .series-list button[aria-pressed=true]{background:#423630}
+[data-night=true] .entry mark{background:var(--mark);color:#fff1dd}
+[data-night=true] .star{color:#96a9b8}
+[data-night=true] .star.lit{color:#ffbf60;fill:#ffbf60}
+[data-night=true] .work-note::backdrop{background:#060c13bc}
+[data-night=true] .cover{box-shadow:0 5px 16px #04080e59}
+[data-night=true] .cover img,[data-night=true] .work-note img{filter:brightness(.91)}

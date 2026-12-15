@@ -1,0 +1,152 @@
+/* Category pages retain the single site navigation and the paper palette. */
+.library-page{--muted:#576c7b;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.library-page .page{display:flex;flex-direction:column;min-height:calc(100svh - 48px)}
+.library-page .bar{border-bottom:1px solid var(--line);padding-bottom:14px}
+.library-page .bar a.active{position:relative}
+.library-page .bar a.active::after{content:"";position:absolute;height:2px;left:0;right:0;bottom:-7px;background:var(--warm)}
+.library-page main{flex:1}
+.library-page footer{border-top:1px solid var(--line);padding-top:19px;margin-top:72px}
+.library-page footer button:hover{color:var(--warm)}
+.library-page :focus-visible{outline:2px solid var(--warm);outline-offset:4px}
+#library{width:88%;max-width:988px;margin:56px auto 0}
+#library:has(.entries),#library:has(.years){max-width:852px}
+.library-title{display:flex;align-items:baseline;gap:17px;margin-bottom:30px}
+.library-title h1{font-size:44px;letter-spacing:.065em}
+#library .count,.filters small,.entry-meta,.work-meta,.work-note small,.read-review{font:14px/1.6 var(--sans);color:var(--muted)}
+.library-title .count{white-space:nowrap}
+.years{border-top:1px solid #85949a}
+.years summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:18px;padding:17px 4px 17px 0}
+.years summary::-webkit-details-marker{display:none}
+.years summary:hover,.years details[open] .year{color:var(--warm)}
+.years .year{font-size:32px;letter-spacing:.04em}
+.years details{border-bottom:1px solid var(--line)}
+.years details[open]{padding-bottom:18px}
+.years .count{margin-left:auto}
+.chevron{width:10px;height:10px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:0 5px 5px}
+details[open] .chevron{transform:rotate(225deg);margin:5px 5px 0}
+.years .row{grid-template-columns:86px 1fr auto;border:0;padding:10px 5px 10px 16px}
+.years .row time{font:15px Georgia,serif}
+.years small{color:var(--muted);font-size:17px}
+.search{display:flex;align-items:center;gap:12px;border-bottom:1px solid #8e9ca4;width:295px;margin-left:auto;align-self:center;height:43px;position:relative}
+.search::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;border:1.6px solid var(--muted);margin:0 5px 4px 3px}
+.search::after{content:"";position:absolute;top:25px;left:15px;transform:rotate(45deg);width:8px;height:1.6px;background:var(--muted)}
+.search:focus-within{border-color:var(--warm)}
+#library .search input{font:16px/1.6 var(--sans);background:transparent;color:inherit;border:0;outline:0;min-width:0;flex:1}
+.search input::placeholder{color:#6b7b84;font-size:15px}
+.search input::-webkit-search-cancel-button{display:none}
+.search button,.close{font:24px/1 var(--sans);width:36px;height:36px;color:var(--muted)}
+.filters{display:flex;align-items:center;gap:0 32px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.filter-label{color:var(--muted);font:14px/1.5 var(--sans);border-right:1px solid var(--line);padding-right:22px}
+.filters button{display:inline-flex;align-items:baseline;gap:8px;position:relative;padding:10px 0;font-size:20px;white-space:nowrap}
+.filters button[aria-pressed=true]{color:var(--warm)}
+.filters button[aria-pressed=true]::after{content:"";height:2px;position:absolute;bottom:-1px;left:0;right:0;background:currentColor}
+.filters small{font:14px Georgia,serif;color:inherit;opacity:.85}
+.entry{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding:26px 0;border-bottom:1px solid var(--line)}
+.entry:last-child{border:0}
+.entry h2,.work-note h2{font-weight:400;font-size:25px;margin:0}
+.entry p{margin:0;color:var(--muted);font:16px/1.86 "Noto Serif SC","Songti SC",serif;grid-column:1/-1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.entry-meta{grid-column:2;grid-row:1;display:flex;align-items:center;gap:18px}
+.entry-meta time{font:14px Georgia,serif;order:2}
+.entry-meta span{color:var(--warm)}
+.entry mark{color:var(--ink);background:#ffe0ad}
+.entry h2,.years .row b,.work-name,.work-meta{overflow-wrap:anywhere}
+.entry p{text-wrap:balance}
+.empty{padding:80px 0;text-align:center}
+.empty button{color:var(--warm);font-size:16px;text-decoration:underline;text-underline-offset:5px}
+.sr-only{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+.shelves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 3.55%;margin-top:38px}
+.work{text-align:left;min-width:0;display:flex;flex-direction:column;position:relative}
+.cover{position:relative;display:block;aspect-ratio:2/3;width:100%;box-shadow:0 5px 12px #1d35551a,0 1px 2px #1d355517;overflow:hidden;transition:transform .25s,box-shadow .25s;border-radius:2px}
+[data-kind="书单"] .cover::after{content:"";position:absolute;inset:0;box-shadow:inset 1px 0 1px #0002;background:linear-gradient(90deg,#1116,transparent 1.5%,#fff3 2%,#1111 4%,transparent 5.5%)}
+.work:hover .cover,.work:focus-visible .cover{transform:translateY(-4px);box-shadow:0 9px 17px #1d355526}
+.work-name{font-size:24px;line-height:1.35;display:flex;align-items:baseline;justify-content:space-between;width:100%;gap:0 7px;flex-wrap:wrap;margin:19px 0 6px}
+.work-meta{display:flex;gap:4px;justify-content:space-between;width:100%;flex-wrap:wrap}
+.work-status{color:var(--warm);white-space:nowrap}
+.read-review{color:var(--warm);font-size:13px;white-space:nowrap}
+.work-note[open]{width:min(580px,90%);padding:35px;display:grid;grid-template-columns:38% 1fr;gap:28px;align-items:center;border:none;background:#fbfaf6;color:var(--ink);box-shadow:0 18px 72px #10213433}
+.work-note::backdrop{background:#0c223a6b}
+.work-note img{position:static;aspect-ratio:2/3;height:auto;box-shadow:0 4px 18px #13283926}
+.work-note p{font:17px/1.95 "Noto Serif SC","Songti SC",serif;margin:1.4em 0 0}
+.work-note .close{position:absolute;top:6px;right:6px}
+body:has(.work-note[open]){overflow:hidden}
+@media(max-width:950px){
+ #library,.library-page footer{width:95%}
+ .work-name{font-size:21px}
+ .work-meta,.read-review{font-size:13px}
+}
+@media(max-width:780px){
+ #library{margin-top:35px}
+ .shelves{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 6%;margin-top:27px}
+ .entry{grid-template-columns:1fr;gap:7px}
+ .entry-meta{grid-area:auto;gap:12px;font-size:13px}
+ .entry-meta time{order:0}
+ .entry h2{font-size:23px}
+ .library-title{flex-wrap:wrap;gap:12px 15px;margin-bottom:20px}
+ .library-title h1{font-size:36px}
+ .library-title .search{width:100%}
+ .filters{gap:23px;flex-wrap:wrap}
+ .filter-label{padding-right:14px}
+ .filters button{font-size:18px;gap:5px}
+ .years .row{grid-template-columns:51px 1fr auto;gap:7px;padding:10px 0}
+ .years .year{font-size:28px}
+ .years .row small,.years .row time{font-size:14px}
+ .library-page footer{margin-top:55px}
+}
+@media(max-width:550px){
+ .library-page .bar{gap:15px;padding-bottom:18px}
+ .filters{gap:0 5%}
+ .filters button{font-size:17px}
+ .filter-label{font-size:13px;padding-right:10px}
+ .entry p{font-size:15px}
+ .entry{padding:20px 0}
+ .work-name{margin:13px 0 5px}
+ .work-note[open]{grid-template-columns:1fr;justify-items:center;padding:28px;gap:20px}
+ .work-note img{width:47%}
+ .work-note p{font-size:16px;margin-top:.8em}
+}
+@media(max-width:385px){
+ .filter-label{display:none}
+ .filters{justify-content:space-between;gap:0}
+}
+
+.article-tools{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.chooser{position:relative;min-width:0;max-width:50%}
+.choose{display:flex;align-items:center;gap:14px;font-size:21px;color:var(--warm);max-width:100%;height:43px}
+.choose span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.choose .chevron{flex:none;width:8px;height:8px}
+.choose[aria-expanded=true] .chevron{transform:rotate(225deg);margin-bottom:-4px}
+.article-tools .search{border:0;min-width:0;width:min(295px,48%)}
+.article-tools .search:focus-within{box-shadow:0 1px var(--warm)}
+.series-panel{position:absolute;left:0;top:calc(100% + 6px);width:min(325px,90vw);padding:12px;background:#fffefa;box-shadow:0 8px 28px #1936551c;border:1px solid var(--line);z-index:3}
+.series-panel input{background:transparent;border:none;border-bottom:1px solid var(--line);padding:8px;width:100%;color:inherit;font:16px/1.5 var(--sans)}
+.series-list{max-height:min(310px,40svh);overflow:auto;overscroll-behavior:contain;margin-top:6px}
+.series-list button{display:flex;justify-content:space-between;text-align:left;gap:12px;align-items:center;width:100%;padding:8px;overflow-wrap:anywhere}
+.series-list small,.series-list p,.star-key,.game-progress{font:14px/1.5 var(--sans);color:var(--muted)}
+.series-list small{white-space:nowrap}
+.series-list button:hover,.series-list button:focus-visible{background:#eef2f3;outline-offset:-2px}
+.series-list button[aria-pressed=true]{color:var(--warm);background:#faf1e5}
+.star-key{display:flex;gap:18px;margin-left:auto}
+.game-progress{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.star{display:inline-flex;fill:none;color:#7a8994}
+.star.lit{color:#bc751f;fill:#efad38}
+.hours{margin-left:6px;padding-left:12px;border-left:1px solid var(--line);font-variant-numeric:tabular-nums;line-height:1.15}
+@media(max-width:650px){
+ .star-key{width:100%;margin:0 0 10px;gap:16px;font-size:12px}
+ .article-tools{flex-direction:column-reverse;align-items:stretch;gap:5px;padding-bottom:0}
+ .chooser{max-width:100%}
+ .article-tools .search{width:100%;border-bottom:1px solid var(--line)}
+ .choose{font-size:18px}
+ .game-progress{font-size:13px;gap:4px}
+ .hours{padding-left:8px;margin-left:4px}
+ [data-kind="游戏"] .work-meta{font-size:12px}
+}
+.library-page .series-panel input:focus-visible{outline:none;border-color:var(--warm)}
+.series-list{max-height:min(267px,40svh)}
+@media(max-width:650px){.star-key{margin-top:10px}}
+.paper-cover{display:grid;width:100%;aspect-ratio:2/3;place-items:center;font:clamp(22px,2.4vw,35px)/1.5 bang,serif;text-align:center;background:linear-gradient(145deg,#415e70,#182e40);color:#fff4da;padding:10%;overflow-wrap:anywhere}.review .name{max-width:43%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.entry-meta span{max-width:14em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.row b{overflow-wrap:anywhere}
+
+.shelf-posts{margin-top:clamp(36px,5vw,68px)}
+.shelf-posts h2{font:26px/1.6 bang,serif;border-bottom:1px solid var(--line);padding-bottom:12px;margin:0}
+.shelf-posts .row small{display:none}
+.shelf-posts .row{grid-template-columns:8em 1fr}
+@media(max-width:620px){.shelf-posts .row{grid-template-columns:auto 1fr}}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<script src="theme.js"></script>
+<title>kexi · 苍山负雪，明烛天南</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="theme.css">
+<body>
+<div class="page">
+<header id="hero">
+<div id="skyline">
+  <svg class="poem" viewBox="0 0 1120 480" role="img" aria-label="苍山负雪，明烛天南" preserveAspectRatio="xMidYMin meet">
+    <title>姚鼐《登泰山记》</title>
+    <g text-anchor="middle" font-size="156" fill="#000">
+      <text x="72"  y="147">苍</text>
+      <text x="221" y="155" font-size="177">山</text>
+      <text x="350" y="146" font-size="166">负</text>
+      <text x="476" y="146">雪</text>
+      <text x="639" y="150" font-size="160">明</text>
+      <text x="779" y="148" font-size="158">烛</text>
+      <text x="909" y="146">天</text>
+      <text x="1049" y="149" font-size="160">南</text>
+    </g>
+  </svg>
+  <canvas id="sun" aria-hidden="true"></canvas>
+</div>
+<canvas id="mountain" aria-label="苍山上的金色雪脊。轻触日轮，光点向外散开。轻触山坡，雪沿山脊起伏。"></canvas>
+</header>
+<div class="bar">
+<a class="title" href="./index.html">kexi</a>
+<nav></nav>
+<button id="theme" type="button" aria-label="切换深浅模式"></button>
+</div>
+<main>
+<section id="featured" aria-label="游戏与影视书评">
+<canvas id="seam" aria-hidden="true"></canvas><button class="review game" data-id=""><img  alt=""><span class="label">游戏</span><span class="name">游戏</span></button>
+<button class="review film" data-id=""><img  alt=""><span class="name">影单</span></button>
+<div class="tabs"><button aria-pressed="true">影评</button><i></i><button aria-pressed="false">书评</button></div>
+</section>
+<section id="library" hidden></section>
+<section class="posts">
+<div class="heading"><h1>最近文章</h1><a id="all" href="#归档">全部归档 <span>↗</span></a></div>
+<div id="list"></div>
+</section>
+</main>
+<footer><a href="#">kexi</a><button id="motion">暂停动效</button><button id="page-up">回到顶部 ↑</button></footer>
+</div>
+<script src="content.js"></script><script src="links.js"></script>
+
+<script src="library.js"></script>
+<script src="blog.js"></script>
+</body></html>
+
+

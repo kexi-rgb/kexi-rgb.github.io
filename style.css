@@ -1,0 +1,87 @@
+*{box-sizing:border-box}
+:root{--ink:#213953;--warm:#a5522c;--line:#ced6d9}
+body{margin:0;background:#fbfaf6;color:var(--ink);font:19px/1.5 bang,serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{border:0;padding:0;font:inherit;background:none}
+a:hover,nav .active,footer button:hover{color:var(--warm)}
+.page{width:min(1120px,93%);margin:24px auto}
+header{aspect-ratio:1120/480;position:relative;isolation:isolate;overflow:hidden;container-type:inline-size}
+canvas,img{position:absolute;width:100%;height:100%;inset:0}
+#skyline{position:absolute;inset:0;pointer-events:none}
+.poem{position:absolute;inset:0;width:100%;height:100%;font-family:bang,serif}
+#mountain{touch-action:pan-y;z-index:1}
+#sun{inset:auto;aspect-ratio:1;height:auto;transform:translate(-50%,-50%)}
+.title{font-size:clamp(39px,4.3vw,53px);letter-spacing:.035em;line-height:1;padding-bottom:.12em}
+.bar,nav,.heading,footer{display:flex;align-items:center;justify-content:space-between}
+.bar{padding:0 1.4%;height:84px}
+nav{width:61%;font-size:24px}
+#featured{position:relative;aspect-ratio:1120/192;background:#08192d;--top:44%;--bottom:56%;isolation:isolate}
+.review{position:absolute;top:0;bottom:0;width:100%;color:white;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3% 2.1%;text-shadow:0 1px 9px #142337;align-items:start}
+.review>*{pointer-events:none}
+
+
+.review:focus-visible{outline:4px solid orange;outline-offset:-5px}
+.game{left:0;clip-path:polygon(0 0,var(--top) 0,var(--bottom) 100%,0 100%)}
+.film{right:0;clip-path:polygon(var(--top) 0,100% 0,100% 100%,var(--bottom) 100%);align-items:end}
+.label{display:flex;align-items:center;gap:10px;color:#fff1ce;font-size:18px;letter-spacing:.15em}
+.label:after,.film .label:before{content:'';width:32px;height:1px;background:currentColor}
+
+.name{font-size:clamp(24px,3vw,37px);letter-spacing:.075em}
+.posts,footer{width:88%;margin:48px auto 0}
+.heading{padding-bottom:12px;border-bottom:1px solid #758697}
+h1{margin:0;font-size:28px;font-weight:400;letter-spacing:.07em}
+.heading a,footer{font-size:16px;color:#596d7b}
+#all span{font-family:serif}
+.row{display:grid;grid-template-columns:150px 1fr auto;align-items:center;border-bottom:1px solid var(--line);padding:17px 0;gap:10px}
+.row b{font-weight:400;font-size:21px;transition:transform .2s}
+.row:hover b{transform:translateX(4px)}
+time{color:#607589;font:17px bang,serif;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.row small{color:#905436;font-size:19px}
+footer{padding-bottom:20px}
+article{max-width:38em;margin:34px auto 12vh;line-height:2}
+[hidden]{display:none!important}
+@media(max-width:850px){
+.bar{flex-direction:column;height:auto;padding:14px 0;gap:10px}
+nav{width:100%;font-size:22px}
+.posts,footer{width:97%;margin-top:32px}
+.row{grid-template-columns:114px 1fr auto}
+}
+@media(max-width:620px){
+.page{margin-top:10px;width:95%}
+header{aspect-ratio:2.03}
+.title{font-size:35px}
+.poem{top:2.8%}
+nav{font-size:4.9vw}
+#featured{aspect-ratio:3}
+.name{font-size:5.2vw}
+.label{font-size:13px}
+.review{padding-bottom:3%}
+.row{grid-template-columns:auto 1fr auto;padding:13px 0}
+.row b{font-size:17px}
+time{font-size:13px;letter-spacing:0}
+.row small{font-size:16px}
+h1{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+img{object-fit:cover}
+.tabs{display:flex;gap:9px;align-items:center;position:absolute;right:3%;bottom:calc(12.25% + clamp(36px,4.5vw,55.5px));color:white;font-size:18px;letter-spacing:.1em}
+.tabs button{text-shadow:0 1px 4px #182939;opacity:.76}
+.tabs button[aria-pressed=true],.tabs button:hover{color:#ffe3ac;opacity:1}
+.tabs i{height:12px;border-left:1px solid #fff9;transform:rotate(22deg)}
+@media(max-width:620px){
+
+
+
+ .tabs{bottom:calc(9% + 7.8vw);font-size:14px;gap:6px}
+ .tabs button{padding:4px 0}
+ .film .name{text-shadow:0 1px 7px #071627,0 1px 3px #071627}
+}
+
+#seam{pointer-events:none}
+.review img{display:none}
+.review .name{transition:transform .44s}
+.game:hover .name{transform:translateX(6px)}
+.film:hover .name{transform:translateX(-6px)}
+.review:focus-visible .name{text-decoration:underline}
+.tabs{z-index:2}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<script src="theme.js"></script>
+<title>阅读 · kexi</title>
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="theme.css">
+
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="outline" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h9M3 5h.25M3 12h.25M3 19h.25"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+</svg>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="brand" href="index.html">kexi</a>
+    <a id="back" href="index.html"><svg><use href="#left"/></svg><span>返回首页</span></a>
+    <span id="running" aria-hidden="true"></span>
+    <div class="tools">
+      <button id="outline-button" aria-expanded="false" aria-label="文章目录" aria-controls="contents" hidden><svg><use href="#outline"/></svg></button>
+      <button id="type-button" aria-expanded="false" aria-label="阅读设置" aria-controls="settings" title="阅读设置"><span>Aa</span><small>阅读设置</small></button>
+      <button id="theme" type="button" aria-label="切换深浅模式"></button>
+    </div>
+    <section id="settings" aria-label="阅读设置" class="panel" hidden>
+      <div class="panel-title"><strong>阅读设置</strong><button id="reset">恢复默认</button></div>
+      <div class="control"><span>字号</span><div><button id="smaller" aria-label="缩小字号">−</button><output id="size"></output><button id="larger" aria-label="放大字号">+</button></div></div>
+      <div class="control"><span>字体</span><div><button data-font="song">宋体</button><button data-font="hei">黑体</button><button data-font="bang">榜楷</button></div></div>
+      <div class="control"><span>行距</span><div><button data-gap="1.7">紧凑</button><button data-gap="1.95">适中</button><button data-gap="2.25">宽松</button></div></div>
+    </section>
+  </div>
+  <div id="progress" aria-hidden="true"></div>
+</header>
+<main>
+  <article aria-labelledby="title">
+    <header class="intro">
+        <h1 id="title"></h1>
+        <div class="details"><a id="category"></a><time id="date"></time><span id="count"></span><span id="minutes"></span></div>
+    </header>
+    <div id="text"></div>
+    <nav aria-label="相邻文章" class="neighbors"></nav>
+    <div class="final"><a href="index.html#归档">全部文章</a><a href="#title">回到顶部 <svg><use href="#up"/></svg></a></div>
+  </article>
+  <aside id="contents" aria-label="本文目录" hidden><div>
+    <div class="panel-title"><strong>本文目录</strong><button aria-label="关闭目录" id="toc-close"><svg><use href="#close"/></svg></button></div>
+    <nav aria-label="章节"></nav>
+    <a class="to-top" href="#title"><svg><use href="#up"/></svg>回到顶部</a>
+  </div></aside>
+</main>
+<script src="content.js"></script><script src="links.js"></script>
+<script src="reader.js"></script>
+</body>
+</html>
+
